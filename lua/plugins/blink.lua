@@ -14,8 +14,7 @@ vim.pack.add(
     }
 )
 
-local cmp = require('blink.cmp')
-cmp.build():pwait()
+require("blink.cmp").build():pwait()
 
 require("blink.cmp").setup({
     keymap = {

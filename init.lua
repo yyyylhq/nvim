@@ -4,8 +4,6 @@ require("configs.options")
 require("configs.keymaps")
 require("configs.lsp")
 
-vim.opt.foldmethod = "manual"
-
 require("plugins.treesitter")
 require("plugins.mason")
 require("plugins.lualine")

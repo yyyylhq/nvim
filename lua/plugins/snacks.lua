@@ -12,42 +12,56 @@ vim.pack.add(
 )
 
 require("snacks").setup({
+    picker = {
+        enabled = true,
+
+        ui_select = true,
+
+        formatters = {
+            file = {
+                filename_first = true,
+            },
+        },
+
+        jump = {
+            reuse_win = true,
+        },
+
+        win = {
+            input = {
+                keys = {
+                    ["<Esc>"] = {
+                        "close",
+                        mode = { "n", "i" },
+                    },
+                },
+            },
+        },
+    },
+
     animate = {
         duration = 20, -- ms per step
         easing = "linear",
         fps = 60,
     },
-    -- dashboard = { enabled = true },
+
     indent = {
         indent = {
-            priority = 1,
-
             enabled = true, -- enable indent guides
 
-            -- char = "▸",
+            priority = 1,
+
             char = "│",
 
             only_scope = false, -- only show indent guides of the scope
             only_current = false, -- only show indent guides in the current window
 
             hl = "SnacksIndent",
-            -- hl = {
-            --     "SnacksIndent1",
-            --     "SnacksIndent2",
-            --     "SnacksIndent3",
-            --     "SnacksIndent4",
-            --     "SnacksIndent5",
-            --     "SnacksIndent6",
-            --     "SnacksIndent7",
-            --     "SnacksIndent8",
-            -- },
         },
 
         animate = {
-            --enabled = vim.fn.has("nvim-0.10") == 1,
             enabled = true,
 
-            --style = "out",
             style = "up_down",
 
             easing = "linear",
@@ -75,16 +89,6 @@ require("snacks").setup({
             only_current = false,
             priority = 200,
             hl = "SnacksIndentChunk",
-            -- hl = {
-            --     "SnacksIndentChunk1",
-            --     "SnacksIndentChunk2",
-            --     "SnacksIndentChunk3",
-            --     "SnacksIndentChunk4",
-            --     "SnacksIndentChunk5",
-            --     "SnacksIndentChunk6",
-            --     "SnacksIndentChunk7",
-            --     "SnacksIndentChunk8",
-            -- },
             char = {
                 -- corner_top = "┌",
                 -- corner_bottom = "└",
@@ -95,6 +99,113 @@ require("snacks").setup({
                 arrow = ">",
             },
         },
-        },
-
+    },
 })
+
+vim.keymap.set(
+    { "n" },
+    "<leader>ff",
+    function()
+        Snacks.picker.files()
+    end,
+    { desc = "Find Files" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>fb",
+    function() Snacks.picker.buffers() end,
+    { desc = "Find Buffers" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>fr",
+    function() Snacks.picker.recent() end,
+    { desc = "Recent Files" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>fc",
+    function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end,
+    { desc = "Find Config Files" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>sp",
+    function() Snacks.picker() end,
+    { desc = "Search Pickers" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>sh",
+    function() Snacks.picker.help() end,
+    { desc = "Search Help" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>sk",
+    function() Snacks.picker.keymaps() end,
+    { desc = "Search Keymaps" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>sd",
+    function() Snacks.picker.diagnostics() end,
+    { desc = "Search Diagnostics" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>sb",
+    function() Snacks.picker.lines() end,
+    { desc = "Search Buffer Lines" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>sw",
+    function() Snacks.picker.grep_word() end,
+    { desc = "Search Word" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>sr",
+    function() Snacks.picker.resume() end,
+    { desc = "Resume Picker" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>sp",
+    function() Snacks.picker() end,
+    { desc = "Search Pickers" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>gs",
+    function() Snacks.picker.git_status() end,
+    { desc = "Git Status" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>gl",
+    function() Snacks.picker.git_log() end,
+    { desc = "Git Log" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>gb",
+    function() Snacks.picker.git_branches() end,
+    { desc = "Git Branches" }
+)
+
