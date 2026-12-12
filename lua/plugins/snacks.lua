@@ -37,6 +37,45 @@ require("snacks").setup({
                 },
             },
         },
+
+        sources = {
+            explorer = {
+                auto_close = false,
+                follow_file = true,
+
+                hidden = true,
+                ignored = false,
+
+                git_status = true,
+                git_status_open = false,
+                git_untracked = true,
+
+                diagnostics = true,
+                diagnostics_open = false,
+
+                watch = true,
+
+                layout = {
+                    preset = "sidebar",
+                    preview = false,
+
+                    layout = {
+                        position = "left",
+                        width = 35,
+                    },
+                },
+            },
+        },
+    },
+
+    explorer = {
+        enabled = true,
+        replace_netrw = true,
+        trash = true,
+    },
+
+    notifier = {
+        enabled = false,
     },
 
     animate = {
@@ -209,3 +248,14 @@ vim.keymap.set(
     { desc = "Git Branches" }
 )
 
+vim.keymap.set(
+    { "n" },
+    "<leader>ex", function() Snacks.explorer() end,
+    { desc = "File Explorer" }
+)
+
+vim.keymap.set(
+    { "n" },
+    "<leader>EX", function() Snacks.explorer.reveal() end,
+    { desc = "Reveal Current File" }
+)

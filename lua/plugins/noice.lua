@@ -18,6 +18,35 @@ vim.pack.add(
 )
 
 require("noice").setup({
+    cmdline = {
+        enabled = true,
+        view = "cmdline_popup",
+    },
+
+    -- messages = {
+    --     enabled = true,
+    --     view = "mini",
+    --     view_error = "mini",
+    --     view_warn = "mini",
+    --     view_history = "messages",
+    --     view_search = "virtualtext",
+    -- },
+
+    popupmenu = {
+        enabled = true,
+        backend = "nui",
+    },
+
+    notify = {
+        enabled = true,
+        view = "mini",
+    },
+
+    progress = {
+        enabled = true,
+        view = "mini",
+    },
+
     presets = {
         bottom_search = true, -- use a classic bottom cmdline for search
         command_palette = true, -- position the cmdline and popupmenu together
