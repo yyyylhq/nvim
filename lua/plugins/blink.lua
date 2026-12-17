@@ -35,19 +35,19 @@ require("blink.cmp").setup({
                 return true
             end,
         },
-        ["<C-f>"] = {
-            function(cmp)
-                if cmp.is_documentation_visible() then
-                    cmp.scroll_documentation_up()
-                elseif cmp.is_signature_visible() then
-                    cmp.scroll_signature_up()
-                end
-
-                return true
-            end,
-        },
+        -- ["<C-f>"] = {
+        --     function(cmp)
+        --         if cmp.is_documentation_visible() then
+        --             cmp.scroll_documentation_up()
+        --         elseif cmp.is_signature_visible() then
+        --             cmp.scroll_signature_up()
+        --         end
+        --
+        --         return true
+        --     end,
+        -- },
             -- "scroll_signature_down", "fallback" },
-        ["<C-f>"] = { "scroll_documentation_up", "scroll_signature_up", "fallback" },
+        -- ["<C-f>"] = { "scroll_documentation_up", "scroll_signature_up", "fallback" },
     },
 
     completion = {
