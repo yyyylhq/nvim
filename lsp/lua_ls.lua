@@ -32,6 +32,10 @@ return {
             telemetry = {
                 enable = false,
             },
+
+            window = {
+                progressBar = true,
+            },
         },
     },
 }

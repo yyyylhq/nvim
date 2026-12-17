@@ -63,5 +63,15 @@ require("noice").setup({
         hover = {
             enabled = false,
         },
+
+        progress = {
+            enabled = true,
+            view = "mini"
+        },
+
+        message = {
+            enabled = true,
+            view = "mini",
+        },
     },
 })

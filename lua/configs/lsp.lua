@@ -63,3 +63,6 @@ vim.api.nvim_create_autocmd(
 
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("clangd")
+-- vim.lsp.enable("pyright")
+-- vim.lsp.enable("basedpyright")
+vim.lsp.enable("ty")

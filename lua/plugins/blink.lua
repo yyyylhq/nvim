@@ -24,17 +24,17 @@ require("blink.cmp").setup({
         ["<C-h>"] = { "show", "show_documentation", "hide_documentation" },
 
         -- "scroll_documentation_down",
-        ["<C-b>"] = {
-            function(cmp)
-                if cmp.is_documentation_visible() then
-                    cmp.scroll_documentation_down()
-                elseif cmp.is_signature_visible() then
-                    cmp.scroll_signature_down()
-                end
-
-                return true
-            end,
-        },
+        -- ["<C-b>"] = {
+        --     function(cmp)
+        --         if cmp.is_documentation_visible() then
+        --             cmp.scroll_documentation_down()
+        --         elseif cmp.is_signature_visible() then
+        --             cmp.scroll_signature_down()
+        --         end
+        --
+        --         return true
+        --     end,
+        -- },
         -- ["<C-f>"] = {
         --     function(cmp)
         --         if cmp.is_documentation_visible() then
@@ -57,8 +57,12 @@ require("blink.cmp").setup({
         },
 
         documentation = {
+            enabled = true,
+
             auto_show = true,
-            auto_show_delay_ms = 500,
+            auto_show_delay_ms = 200,
+
+            treesitter_highlighting = false,
 
             window = {
                 border = "rounded",
